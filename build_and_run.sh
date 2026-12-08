@@ -13,7 +13,7 @@ set -euo pipefail
 # ──────────────────────────────────────────────────────────────
 PROJECT_NAME="AGO"
 BUNDLE_ID="com.borasarang.ago"
-VERSION="${VERSION:-0.3.3}"
+VERSION="${VERSION:-0.3.4}"
 XCODE_PROJECT="${PROJECT_NAME}.xcodeproj"
 SCHEME="${PROJECT_NAME}"
 CONFIGURATION="Debug"
@@ -182,7 +182,7 @@ cmd_package() {
   staging="$(mktemp -d)"
   cp -R "${APP_PATH}" "${staging}/"
   ln -s /Applications "${staging}/Applications"
-  cp "packaging/설치 안내.txt" "${staging}/"
+  cp "packaging/README.txt" "${staging}/"
 
   log_info "DMG 패키징: ${dmg_path}"
   hdiutil create -volname "${PROJECT_NAME} ${VERSION}" \

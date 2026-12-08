@@ -87,7 +87,7 @@
 xcodegen generate
 ./build_and_run.sh build macos   # → ~/Applications/AGO.app 배치
 ./build_and_run.sh test macos unit
-./build_and_run.sh package macos # → dist/AGO-<버전>-macos.dmg (VERSION=0.3.3 지정 가능)
+./build_and_run.sh package macos # → dist/AGO-<버전>-macos.dmg (VERSION=0.3.4 지정 가능)
 ```
 
 > `Sources/AGO/Info.plist`는 xcodegen 생성물입니다. 직접 수정하지 마세요. 키는 `project.yml` > `info.properties`에 선언합니다.

@@ -2,7 +2,7 @@
 
 > **프로젝트**: AGO (Automatic Gate Opener)
 > **플랫폼**: macOS
-> **버전**: v0.3.3 (문서·설치 안내) · v0.4.0 계획 (미서명 판정 개선)
+> **버전**: v0.3.4 (DMG 안내 파일명) · v0.4.0 계획 (미서명 판정 개선)
 > **최종 갱신**: 2026-12-08
 > **기준 문서**: `docs/plans/PLAN_v1.0_macos.md` + `docs/plans/PLAN_v1.1_macos.md` + `docs/plans/PLAN_v1.2_macos.md` + `docs/CHANGELOG.md`
 
