@@ -27,7 +27,7 @@
   "alternateName": "열어줘",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "macOS 14 or later (Apple silicon, Intel)",
-  "softwareVersion": "0.3.3",
+  "softwareVersion": "0.3.4",
   "description": "Clears the macOS quarantine attribute on .app, .dmg and .pkg files, verifies the code signature, records the Gatekeeper assessment, and launches only when the user presses Run.",
   "url": "https://borasarang.github.io/AGO/",
   "downloadUrl": "https://github.com/BoraSarang/AGO/releases",
@@ -77,7 +77,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">macOS utility · v0.3.3</div>
+        <div class="eyebrow">macOS utility · v0.3.4</div>
         <h1>A downloaded app won&rsquo;t open. Find out why before you force it.</h1>
         <p class="dek">AGO clears the quarantine flag, verifies the signature, and records Gatekeeper&rsquo;s verdict in plain language. It does not switch the gate off.</p>
         <p class="lede">Drop a <code>.app</code>, <code>.dmg</code>, or <code>.pkg</code>. The checks you would otherwise type into Terminal — <code>xattr</code>, <code>codesign</code>, <code>spctl</code> — run once, in order, into a log you can read. Then AGO stops and hands you the Run button.</p>
@@ -285,7 +285,7 @@
             <figcaption><span class="fig-id">Fig. 04</span><span>Steps 2–3 — after Done, Privacy &amp; Security lists AGO with an Open Anyway button.</span></figcaption>
           </figure>
         </div>
-        <p class="os-note">Both captures are from a real macOS session. The DMG ships the same walkthrough as <code>설치 안내.txt</code> in Korean and English, so the steps survive without this page.</p>
+        <p class="os-note">Both captures are from a real macOS session. The DMG ships the same walkthrough as <code>README.txt</code> in Korean and English, so the steps survive without this page.</p>
       </div>
     </div>
   </section>
@@ -293,7 +293,7 @@
   <section class="section" id="limits">
     <div class="wrap">
       <div class="section-head">
-        <h2 data-kicker="05 / Limits">What 0.3.3 does not do.</h2>
+        <h2 data-kicker="05 / Limits">What 0.3.4 does not do.</h2>
         <p class="sub">The limits are part of the design, not a footnote. If one of them matters for your case, the plan for the next version is public.</p>
       </div>
       <div class="limits">
@@ -301,7 +301,7 @@
           <h3>Known in this version</h3>
           <ul>
             <li><strong>Not notarized.</strong> AGO itself needs the first-launch crossing above, and the download carries an ad-hoc signature rather than a Developer ID. Notarization needs a paid Apple Developer account; it is planned, not shipped.</li>
-            <li><strong>An unsigned target can still die after Run.</strong> v0.3.3 reports the signature state accurately but does not yet disable Run when there is no signature at all. macOS may terminate such an app. The hard gate is planned for v0.4.0.</li>
+            <li><strong>An unsigned target can still die after Run.</strong> v0.3.4 reports the signature state accurately but does not yet disable Run when there is no signature at all. macOS may terminate such an app. The hard gate is planned for v0.4.0.</li>
             <li><strong>Packages stop at Apple&rsquo;s Installer.</strong> AGO inspects and assesses a <code>.pkg</code>, then hands it over. Installing remains Apple&rsquo;s flow, not AGO&rsquo;s.</li>
             <li><strong>No privilege escalation.</strong> If a bundle inside <code>/Applications</code> refuses the xattr change, AGO reports it and you move the app — it never asks for sudo on its own.</li>
           </ul>
@@ -341,7 +341,7 @@
     <div class="foot-grid">
       <div>
         <p>AGO is made by <strong>BoRaSaRang</strong> in Korea.</p>
-        <p class="topics">v0.3.3 · macOS 14+ · Apple silicon &amp; Intel · MIT</p>
+        <p class="topics">v0.3.4 · macOS 14+ · Apple silicon &amp; Intel · MIT</p>
       </div>
       <div>
         <div class="foot-links">

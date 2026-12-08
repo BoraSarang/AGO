@@ -1,4 +1,4 @@
-열어줘 (AGO) — 첫 실행 안내
+열어줘 (AGO) — 첫 실행 안내 · First Launch
 
 1. AGO.app을 Applications 폴더로 드래그하세요.
 2. 첫 실행에서 macOS가 차단하면 "완료"를 누르세요.

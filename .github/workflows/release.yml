@@ -42,7 +42,7 @@ jobs:
           STAGING="$(mktemp -d)"
           cp -R "$APP_PATH" "$STAGING/"
           ln -s /Applications "$STAGING/Applications"
-          cp "packaging/설치 안내.txt" "$STAGING/"
+          cp "packaging/README.txt" "$STAGING/"
           # 파일명은 태그에서 v 제거 → 로컬 package(AGO-0.2.2-macos.dmg)와 일치
           VERSION="${GITHUB_REF_NAME#v}"
           DMG="AGO-${VERSION}-macos.dmg"

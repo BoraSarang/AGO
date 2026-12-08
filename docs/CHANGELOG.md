@@ -2,6 +2,14 @@
 
 > 모든 기록은 한국어. platform 태그 + error_code + perf 영향 포함.
 
+## [v0.3.4] - 2026-12-08 (macos) — DMG 안내 파일명 언어 중립화 (동작 변경 없음)
+- **DMG 안내 파일명**: `설치 안내.txt` → `README.txt`. macOS는 서드파티 파일명을 현지화하지 않아 영어 사용자에게도 한국어 파일명이 그대로 노출되던 문제. 내용(한/영 병기)은 동일
+- **참조 동기화**: `release.yml`·`build_and_run.sh`의 복사 경로, 랜딩 EN/KO 안내 문구, README 패키징 예시 버전
+- 버전: project.yml 0.3.3 → **0.3.4**, `build_and_run.sh` VERSION 기본값 0.3.4
+- **런타임 동작 변경 없음** — 소스·UI·L10n 무변경. v0.3.3의 `설치 안내.txt` 표기는 당시 릴리스 기록으로 유지
+- 검증: CI 태그-번들 버전 일치·테스트 49/49·DMG 생성, 릴리스 자산 마운트로 구성 확인
+- perf 영향: 없음
+
 ## [v0.3.3] - 2026-12-08 (macos) — 첫 실행 안내 정정 + 랜딩 재디자인 (동작 변경 없음)
 - **설치 절차 정정**: macOS 15 Sequoia부터 Control-클릭 → 열기 우회가 제거됨. README.ko/en을 `완료 → 시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기 → 관리자 암호`로 교체하고 macOS 14 이하 경로를 병기
 - **실제 화면 캡처**: VM(macOS 27.2.1)에서 한국어·영어 1벌씩 — `docs/images/first-launch-blocked{,.en}.png`, `docs/images/open-anyway-settings{,.en}.png`
