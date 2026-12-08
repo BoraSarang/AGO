@@ -92,7 +92,7 @@ struct InspectorTests {
         #expect(!summary.contains("--prepared:"))
         #expect(!summary.contains("--validated:"))
         #expect(summary.contains("file added: /tmp/K.app/Contents/Resources/libCon.dylib"))
-        #expect(summary.contains("2개 구성요소 검증됨"))
+        #expect(summary.contains(L10n.f("inspect.dropped", 2)))
     }
     @Test(".app 아닌 경로는 거부")
     func rejectsNonApp() throws {

@@ -144,7 +144,7 @@ enum AppInspector {
             .trimmingCharacters(in: .whitespacesAndNewlines)
         if dropped > 0 {
             if !result.isEmpty { result += "\n" }
-            result += "… \(dropped)개 구성요소 검증됨 (상세 생략)"
+            result += "… " + L10n.f("inspect.dropped", dropped)
         }
         return result
     }

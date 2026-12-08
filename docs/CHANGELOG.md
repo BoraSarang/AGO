@@ -2,6 +2,19 @@
 
 > 모든 기록은 한국어. platform 태그 + error_code + perf 영향 포함.
 
+## [v0.3.3] - 2026-12-08 (macos) — 첫 실행 안내 정정 + 랜딩 재디자인 (동작 변경 없음)
+- **설치 절차 정정**: macOS 15 Sequoia부터 Control-클릭 → 열기 우회가 제거됨. README.ko/en을 `완료 → 시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기 → 관리자 암호`로 교체하고 macOS 14 이하 경로를 병기
+- **실제 화면 캡처**: VM(macOS 27.2.1)에서 한국어·영어 1벌씩 — `docs/images/first-launch-blocked{,.en}.png`, `docs/images/open-anyway-settings{,.en}.png`
+- **DMG 첫 실행 안내**: `packaging/설치 안내.txt`를 로컬 `cmd_package`와 CI 릴리스 워크플로 모두 DMG 루트에 포함
+- **문구 정합**: README "확인 없이 열기" → "그래도 열기", `build_and_run.sh` 경고를 "미공증 — 완료→그래도 열기"로 수정
+- **L10n 수정 1건**: `AppInspector.summarizeCodesign`이 생략 줄 요약을 한국어로 하드코딩해 영어 UI에서 `14개 구성요소 검증됨…`이 노출되던 문제. `inspect.dropped` 키(ko/en)로 분리, 테스트 기대값도 `L10n.f("inspect.dropped", 2)`로 변경
+- **랜딩 재디자인(EN/KO)**: 실제 AGO v0.3.3 화면과 Airwave 3.1.0 검사 장면(히어로·경고 상태)으로 교체. 종이+잉크+앰버 "검사 기록" 테마, 반응형 390px 검증. `site/styles.css` 신규, 인라인 스타일 0
+- **DEBUG 전용 캡처 인자**: `--open <경로>`·`--acknowledge` (`#if DEBUG`). 출시 빌드 동작·UI 무영향
+- 버전: project.yml 0.3.2 → **0.3.3**, `build_and_run.sh` VERSION 기본값 0.3.1 → 0.3.3 (불일치 해소)
+- **런타임 동작 변경 없음** — 기능·UI 흐름 동일, 위 L10n 1건과 문서·랜딩·패키징만 변경
+- 검증: Debug 빌드 + `xcodebuild test -only-testing:AGOTests` **49/49 통과**, 랜딩 정적 검사(깨진 앵커·중복 id·인라인 style 0) 및 1000px/390px 렌더 확인
+- perf 영향: 없음
+
 ## [v0.3.2] - 2026-10-25 (macos) — 문서·랜딩 메타데이터 정비 (기능 변경 없음)
 - **README 배지**: `README.md`·`README.ko.md` 상단에 macOS 14+ · Swift 6 · SwiftUI · MIT 4종 배지 (shields.io 4/4 HTTP 200 확인)
 - **GitHub topics**: 15개 등록 — `macos` `macos-app` `swift` `swiftui` `gatekeeper` `codesign` `quarantine` `security-tools` `desktop-utility` `dmg` `universal-binary` `apple-silicon` `intel` `xcodegen` `korean`. 배포 DMG 바이너리를 `lipo -archs`로 확인해 `x86_64 arm64`(universal) 근거 확보 → `universal-binary`·`intel` 포함, 공증(notarization) 미적용이므로 해당 topic 제외

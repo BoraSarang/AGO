@@ -15,7 +15,7 @@
 
 ## 개발 배경
 
-인터넷(브라우저·메신저)으로 받은 `.app`에는 차단 속성(`com.apple.quarantine`)이 붙어 있어 즉시 열리지 않습니다. 시스템 설정 → 개인정보 보호 및 보안에서 "확인 없이 열기"를 눌러야 하는데, 열어줘는 그 수고를 드래그 한 번으로 끝냅니다.
+인터넷(브라우저·메신저)으로 받은 `.app`에는 차단 속성(`com.apple.quarantine`)이 붙어 있어 즉시 열리지 않습니다. 시스템 설정 → 개인정보 보호 및 보안에서 "그래도 열기"를 눌러야 하는데, 열어줘는 그 수고를 드래그 한 번으로 끝냅니다.
 
 ## 사용 사례
 
@@ -55,12 +55,29 @@
 - 확인 없이 자동으로 실행하지 않습니다
 - `.pkg`는 설치기 열기까지만 지원하며 재서명하지 않습니다
 
+## 알려진 한계
+
+- **무서명 앱을 자동으로 실행 가능하게 만들지 않습니다.** arm64 macOS는 코드 서명이 없는 앱을 실행 즉시 종료합니다. AGO는 차단 속성을 제거하고 서명 상태를 검사하지만, 서명은 사용자가 확인한 본인 개발자 신원으로만 수행합니다.
+- 현재 0.3.x는 무서명 앱에서도 실행 버튼이 눌립니다. 버튼을 눌러도 macOS가 앱을 종료할 수 있으며, v0.4.0에서 이 상태를 "서명 없음 — 실행 불가"로 표시하고 실행 버튼을 비활성화할 계획입니다 (`docs/plans/PLAN_v1.2_macos.md`).
+- Apple Development 서명은 Gatekeeper 승인이 아닙니다. 서명 후에도 확인 체크박스가 필요하며, 초록 "준비됨"은 공증된 Developer ID 앱에서만 표시됩니다.
+- Terminal 위임 실행은 macOS 자동화 권한이 필요합니다. 거부되면 `시스템 설정 > 개인정보 보호 및 보안 > 자동화`에서 AGO를 허용하거나, 로그에 안내되는 직접 실행 경로를 사용하세요.
+- ad-hoc 서명은 정책상 AGO가 대신 수행하지 않습니다.
+
 ## 설치
 
 1. [Releases](https://github.com/BoraSarang/AGO/releases)에서 `AGO-<버전>-macos.dmg` 다운로드
 2. DMG를 열고 `AGO.app`을 `/Applications`로 드래그
-3. 첫 실행 시 차단 경고가 뜨면 **우클릭 → 열기** (한 번만 하면 됩니다 — ad-hoc 서명 배포판이라 macOS가 한 번 차단합니다)
-4. 그 다음 열어줘가 **도움말 시트를 한 번만** 열어 각 상태의 뜻을 알려줍니다
+3. 첫 실행에서 macOS가 차단하면 **`완료`**를 누릅니다. `휴지통으로 이동`을 누르면 앱이 삭제됩니다.
+4. 시스템 설정 → 개인정보 보호 및 보안 → 보안 → **`그래도 열기`** → `열기` 확인 → 관리자 암호 입력
+5. 앱을 다시 실행합니다. 같은 앱은 이후 경고 없이 열립니다.
+
+> **macOS 14 이하**에서는 3~4단계 대신 앱을 **우클릭(Control-클릭) → 열기**하면 됩니다. macOS 15 Sequoia부터 이 우회가 막혀 위 절차가 필요합니다.
+
+| 첫 실행 차단 | 개인정보 보호 및 보안 |
+| --- | --- |
+| ![첫 실행 차단 경고](docs/images/first-launch-blocked.png) | ![그래도 열기](docs/images/open-anyway-settings.png) |
+
+> 열어줘 자체가 ad-hoc 서명 배포판이라 첫 실행 때 한 번은 위 절차를 거쳐야 합니다. 열어줘로 다른 앱을 도울 때는 서명 상태에 따라 AGO가 직접 처리하거나, 같은 절차를 안내합니다.
 
 ## 소스에서 빌드
 
@@ -70,7 +87,7 @@
 xcodegen generate
 ./build_and_run.sh build macos   # → ~/Applications/AGO.app 배치
 ./build_and_run.sh test macos unit
-./build_and_run.sh package macos # → dist/AGO-<버전>-macos.dmg (VERSION=0.3.1 지정 가능)
+./build_and_run.sh package macos # → dist/AGO-<버전>-macos.dmg (VERSION=0.3.3 지정 가능)
 ```
 
 > `Sources/AGO/Info.plist`는 xcodegen 생성물입니다. 직접 수정하지 마세요. 키는 `project.yml` > `info.properties`에 선언합니다.
