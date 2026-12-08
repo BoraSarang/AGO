@@ -2,9 +2,9 @@
 
 > **프로젝트**: AGO (Automatic Gate Opener)
 > **플랫폼**: macOS
-> **버전**: v0.3.1 (도움말 UX 강화 완료)
-> **최종 갱신**: 2026-09-24
-> **기준 문서**: `docs/plans/PLAN_v1.0_macos.md` + `docs/plans/PLAN_v1.1_macos.md` + `docs/CHANGELOG.md`
+> **버전**: v0.3.3 (문서·설치 안내) · v0.4.0 계획 (미서명 판정 개선)
+> **최종 갱신**: 2026-12-08
+> **기준 문서**: `docs/plans/PLAN_v1.0_macos.md` + `docs/plans/PLAN_v1.1_macos.md` + `docs/plans/PLAN_v1.2_macos.md` + `docs/CHANGELOG.md`
 
 ---
 
@@ -81,3 +81,16 @@
 - [x] 빈 상태 드롭존 `도움말 보기 ⌘/` 링크
 - [x] L10n help 6키 + drop 2키 — ko/en 143키 parity
 - [x] 테스트 49/49 + 빌드 배포 + CHANGELOG/DESIGN/session 기록
+
+---
+
+## 📌 계획 (Planned)
+
+### M7: 미서명 앱 판정·실행 게이트 (v0.4.0 — PLAN v1.2)
+> Cat Quest III(무서명 arm64) 사례. 상세: `docs/plans/PLAN_v1.2_macos.md`
+- [ ] T-AGO-40: `SignatureState` 파싱 — `notSigned`/`adHoc`/`developerSigned`/`notarized`/`invalid` + 단위 테스트 픽스처
+- [ ] T-AGO-41: 판정 매트릭스 + `.needsSignature` phase + `canRun` 명시 게이트
+- [ ] T-AGO-42: 판정 카드 분기(무서명·adhoc·개발서명) + CTA + 서명 다이얼로그 문구(한/영)
+- [ ] T-AGO-43: 실행 경로 폴백 로그 + 자동화 권한 거부 안내 (AppleScript `-1743`)
+- [ ] T-AGO-44: README 한계·DESIGN 카드 명세·도움말 반영
+- [ ] T-AGO-45: Cat Quest III 실기 검증 + CHANGELOG v0.4.0

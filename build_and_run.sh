@@ -13,7 +13,7 @@ set -euo pipefail
 # ──────────────────────────────────────────────────────────────
 PROJECT_NAME="AGO"
 BUNDLE_ID="com.borasarang.ago"
-VERSION="${VERSION:-0.3.1}"
+VERSION="${VERSION:-0.3.3}"
 XCODE_PROJECT="${PROJECT_NAME}.xcodeproj"
 SCHEME="${PROJECT_NAME}"
 CONFIGURATION="Debug"
@@ -177,19 +177,20 @@ cmd_package() {
     rm -f "${dmg_path}"
   fi
 
-  # DMG: 앱 + /Applications 심링크 (가이드 LiteRT-LM Studio 방식)
+  # DMG: 앱 + /Applications 심링크 + 첫 실행 안내
   local staging
   staging="$(mktemp -d)"
   cp -R "${APP_PATH}" "${staging}/"
   ln -s /Applications "${staging}/Applications"
+  cp "packaging/설치 안내.txt" "${staging}/"
 
-  log_info "DMG 패키징 (unsigned): ${dmg_path}"
+  log_info "DMG 패키징: ${dmg_path}"
   hdiutil create -volname "${PROJECT_NAME} ${VERSION}" \
     -srcfolder "${staging}" -ov -format UDZO "${dmg_path}"
   rm -rf "${staging}"
 
   log_ok "패키징 완료: ${dmg_path}"
-  log_warn "unsigned 배포 — 첫 실행 우클릭→열기 안내 포함 필요"
+  log_warn "미공증 배포 — 첫 실행 '완료 → 그래도 열기' 안내 포함"
 }
 
 # ──────────────────────────────────────────────────────────────

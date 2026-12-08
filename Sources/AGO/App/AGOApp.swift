@@ -104,6 +104,34 @@ struct ContentView: View {
             }
             // 주기(기본 주 1회)가 됐을 때만 조용히 업데이트 확인 → 있으면 시트.
             Task { await update.maybeAutoCheck() }
+            // 문서·랜딩용 실제 화면 캡처: `--open <경로>`로 시작 시 바로 검사한다.
+            #if DEBUG
+            let args = ProcessInfo.processInfo.arguments
+            if let index = args.firstIndex(of: "--open"), index + 1 < args.count {
+                model.inspect(url: URL(fileURLWithPath: args[index + 1]))
+                // 캡처용: 드롭존 키보드 포커스 링을 해제한다.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                    NSApp.keyWindow?.makeFirstResponder(nil)
+                }
+                // 캡처용: 경고 카드의 확인 체크박스를 대신 켠다.
+                if args.contains("--acknowledge") {
+                    Task { @MainActor in
+                        for _ in 0..<300 {
+                            try? await Task.sleep(nanoseconds: 100_000_000)
+                            // 캡처용: 서명 신원 시트가 뜨면 건너뛰기로 진행한다.
+                            if model.signPrompt != nil {
+                                model.decideSign(proceed: false)
+                            }
+                            if model.phase == .blocked {
+                                model.acknowledged = true
+                                NSApp.keyWindow?.makeFirstResponder(nil)
+                                break
+                            }
+                        }
+                    }
+                }
+            }
+            #endif
         }
         .onChange(of: model.showingHelp) { _, showing in
             // 스와이프·ESC로 닫아도 플래그는 이미 onAppear에서 남아 있다.
